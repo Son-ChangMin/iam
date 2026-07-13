@@ -7,6 +7,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const toRoot = isInsidePages ? "../" : "./";
     const toPages = isInsidePages ? "./" : "pages/";
 
+    document.body.classList.add("flex", "flex-col", "min-h-screen");
+
     // ==========================================
     // [모듈 1] 네비게이션 바 HTML 생성 및 삽입
     // ==========================================
