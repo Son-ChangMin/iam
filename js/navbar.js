@@ -13,11 +13,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const navbarHTML = `
     <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="${toRoot}main.html" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot transition-colors">
+            <a href="${toRoot}index.html" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot transition-colors">
                 <span class="text-apricot font-sans">#</span> Archive_Between
             </a>
             <div class="hidden md:flex space-x-8 text-sm font-medium" id="nav-links">
-                <a href="${toRoot}main.html" data-page="main.html" class="nav-item text-slate-800/80 hover:text-apricot transition-colors">Intro</a>
+                <a href="${toRoot}index.html" data-page="main.html" class="nav-item text-slate-800/80 hover:text-apricot transition-colors">Intro</a>
                 <a href="${toPages}hideout.html" data-page="hideout.html" class="nav-item text-slate-800/80 hover:text-apricot transition-colors">방구석 아지트</a>
                 <a href="${toPages}world.html" data-page="world.html" class="nav-item text-slate-800/80 hover:text-apricot transition-colors">넓은 세상</a>
                 <a href="${toPages}chef.html" data-page="chef.html" class="nav-item text-slate-800/80 hover:text-apricot transition-colors">그 사이 (셰프)</a>
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 <p class="text-xs text-[#EAE6DB]/60 mt-2 max-w-sm">방구석 아지트와 넓은 세상, 그 사이의 온전한 기록입니다.</p>
             </div>
             <div class="flex space-x-6 text-sm text-[#EAE6DB]/80">
-                <a href="${toRoot}main.html" class="hover:text-apricot transition-colors">Intro</a>
+                <a href="${toRoot}index.html" class="hover:text-apricot transition-colors">Intro</a>
                 <a href="${toPages}hideout.html" class="hover:text-apricot transition-colors">방구석 아지트</a>
                 <a href="${toPages}world.html" class="hover:text-apricot transition-colors">넓은 세상</a>
                 <a href="${toPages}chef.html" class="hover:text-apricot transition-colors">그 사이</a>
