@@ -45,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // [모듈 2] 푸터(Footer) HTML 생성 및 삽입
     // ==========================================
     const footerHTML = `
-    <footer class="bg-darkCharcoal text-[#EAE6DB] py-16 px-6 mt-12">
+    <footer class="bg-darkCharcoal text-[#EAE6DB] py-16 px-6 mt-auto w-full">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
             <div class="text-center md:text-left">
                 <span class="font-serif text-xl font-bold text-apricot"># Archive_Between</span>
