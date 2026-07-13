@@ -21,41 +21,78 @@
 <body class="bg-cozysand text-slate-800 font-sans overflow-x-hidden pt-24">
 
     <!-- 인트로 섹션 -->
-    <section class="min-h-[80vh] flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        <div class="max-w-4xl text-center z-10">
-            <div class="inline-block bg-slate-blue/5 border border-slate-blue/10 text-slate-blue px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-8">
-                👋 "어제 사석에서 인사 나눴던, 그 사람 맞아요!"
-            </div>
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-800 tracking-tight leading-tight mb-6">
-                넓은 세상과 방구석 아지트,<br>
-                <span class="relative inline-block text-apricot font-serif italic font-normal my-2">
-                    그 사이 어디쯤의 기록
-                    <span class="absolute bottom-1 left-0 w-full h-[6px] bg-apricot/20 -z-10"></span>
-                </span>
-            </h1>
-            <p class="font-serif text-base sm:text-lg md:text-xl text-slate-800/80 leading-relaxed max-w-2xl mx-auto mb-12">
-                "사석에서 스쳐 가듯 만난 인연이 더 깊어지는 곳.<br>
-                평소엔 조용히 깊은 취향에 침잠하다가도, 어느 순간 캐리어를 끌고 세계로 뛰어드는 사람입니다."
-            </p>
+    <section class="py-12 px-6 max-w-4xl mx-auto text-center">
+        <div class="inline-block bg-slate-blue/5 border border-slate-blue/10 text-slate-blue px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-8">
+            👋 "어제 사석에서 인사 나눴던, 그 사람 맞아요!"
+        </div>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-800 tracking-tight leading-tight mb-6">
+            넓은 세상과 방구석 아지트,<br>
+            <span class="relative inline-block text-apricot font-serif italic font-normal my-2">
+                그 사이 어디쯤의 기록
+                <span class="absolute bottom-1 left-0 w-full h-[6px] bg-apricot/20 -z-10"></span>
+            </span>
+        </h1>
+    </section>
 
-            <!-- MPA 페이지 이동 메뉴 카드 -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <a href="./pages/hideout.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
-                    <span class="text-apricot text-2xl block mb-2">🏠</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">방구석 아지트 방문하기 &rarr;</h3>
-                    <p class="text-xs text-slate-800/60 leading-normal">문명·롤·웹툰 정주행을 즐기는 깊은 집돌이 모드</p>
-                </a>
-                <a href="./pages/world.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
-                    <span class="text-apricot text-2xl block mb-2">🧭</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">넓은 세상 구경하기 &rarr;</h3>
-                    <p class="text-xs text-slate-800/60 leading-normal">새로운 곳으로 여행을 떠나는 열정적인 행동가</p>
-                </a>
-                <a href="./pages/chef.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
-                    <span class="text-apricot text-2xl block mb-2">🍳</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">현실 셰프 맛보기 &rarr;</h3>
-                    <p class="text-xs text-slate-800/60 leading-normal">직접 만든 요리를 다 함께 나누며 즐기는 미식 크리에이티브</p>
-                </a>
+    <!-- 💡 [위치 변경] 타이틀 바로 아래 배치된 내 소개 섹션 -->
+    <section class="pb-16 px-6 max-w-4xl mx-auto">
+        <div class="bg-white border border-slate-blue/10 rounded-2xl p-6 md:p-8 shadow-sm flex flex-col md:flex-row gap-8 items-center">
+            <!-- 프로필 요약 (이름 / 나이 / MBTI / 진로) -->
+            <div class="w-full md:w-1/3 border-b md:border-b-0 md:border-r border-slate-blue/10 pb-6 md:pb-0 md:pr-6 text-center md:text-left">
+                <div class="mb-4">
+                    <span class="text-xs text-slate-800/40 uppercase tracking-wider block">Name</span>
+                    <span class="text-xl font-bold text-slate-blue">손창민</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs text-slate-800/40 uppercase tracking-wider block">Age</span>
+                    <span class="text-base font-semibold text-slate-800">27세</span>
+                </div>
+                <div class="mb-4">
+                    <span class="text-xs text-slate-800/40 uppercase tracking-wider block">MBTI</span>
+                    <span class="text-sm font-semibold text-apricot bg-apricot/10 px-3 py-1 rounded-full inline-block mt-1">✨ ENFP</span>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-800/40 uppercase tracking-wider block">Focus</span>
+                    <span class="text-sm font-medium text-slate-800 mt-1 block">백엔드 개발자 지망</span>
+                </div>
             </div>
+
+            <!-- 스토리텔링 자기소개 문장 -->
+            <div class="w-full md:w-2/3 flex flex-col justify-center space-y-4">
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                    "내가 정성껏 만든 요리를 사람들과 다 함께 둘러앉아 즐길 때 가장 행복합니다."
+                </p>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+                    "매 분기마다 새로운 세상으로 망설임 없이 여행을 떠나는 과감한 행동가이기도 합니다."
+                </p>
+                <hr class="border-slate-blue/10 my-2">
+                <p class="text-xs sm:text-sm text-slate-800/60 leading-relaxed">
+                    사람과 사람 사이를 잇는 따뜻한 미식과 넓은 세상에서의 경험을 바탕으로, 
+                    이제는 견고하고 안정적인 시스템을 설계하는 <strong>백엔드 개발자</strong>를 꿈꾸며 달리고 있습니다. 
+                    단단한 기술 위에 ENFP 특유의 긍정적인 에너지를 더해 세상에 선한 영향력을 전하고 싶습니다.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MPA 페이지 이동 메뉴 카드 섹션 -->
+    <section class="pb-24 px-6 max-w-4xl mx-auto border-t border-slate-blue/10 pt-16">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+            <a href="./pages/hideout.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
+                <span class="text-apricot text-2xl block mb-2">🏠</span>
+                <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">방구석 아지트 방문하기 &rarr;</h3>
+                <p class="text-xs text-slate-800/60 leading-normal">문명·롤·웹툰 정주행을 즐기는 깊은 집돌이 모드</p>
+            </a>
+            <a href="./pages/world.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
+                <span class="text-apricot text-2xl block mb-2">🧭</span>
+                <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">넓은 세상 구경하기 &rarr;</h3>
+                <p class="text-xs text-slate-800/60 leading-normal">매 분기마다 망설임 없이 새로운 여행을 떠나는 과감한 행동가</p>
+            </a>
+            <a href="./pages/chef.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
+                <span class="text-apricot text-2xl block mb-2">🍳</span>
+                <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">현실 셰프 맛보기 &rarr;</h3>
+                <p class="text-xs text-slate-800/60 leading-normal">정성껏 만든 요리를 사람들과 다 함께 나누며 즐기는 미식가</p>
+            </a>
         </div>
     </section>
 
