@@ -20,24 +20,6 @@
 </head>
 <body class="bg-cozysand text-slate-800 font-sans overflow-x-hidden pt-24">
 
-    <!-- 네비게이션 바 -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="main.html" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot">
-                <span class="text-apricot font-sans">#</span> Archive_Between
-            </a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="main.html" class="text-slate-800/80 hover:text-apricot">Intro</a>
-                <a href="hideout.html" class="text-apricot font-bold">방구석 아지트</a>
-                <a href="world.html" class="text-slate-800/80 hover:text-apricot">넓은 세상</a>
-                <a href="chef.html" class="text-slate-800/80 hover:text-apricot">그 사이 (셰프)</a>
-                <a href="talk.html" class="text-slate-800/80 hover:text-apricot">티키타카 톡</a>
-                <a href="test.html" class="text-slate-800/80 hover:text-apricot transition-colors">테스트</a>
-            </div>
-            <div><a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-apricot shadow-md">말 걸기 &rarr;</a></div>
-        </div>
-    </nav>
-
     <!-- 본문 컨텐츠 -->
     <section id="hideout" class="py-24 bg-[#EAE6DB]/50 border-t border-b border-slate-blue/5 px-6 relative">
         <div class="text-center mb-12">
@@ -228,5 +210,6 @@
             if (activeIcon) activeIcon.className = activeIcon.className.replace('text-slate-blue', 'text-apricot');
         }
     </script>
+    <script src="../js/navbar.js"></script>
 </body>
 </html>
