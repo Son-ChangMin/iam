@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive_Between - 대화 노크</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cozyand: '#F5F2EB', 'slate-blue': '#2C3E50', apricot: '#E28743', darkCharcoal: '#1A252F' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cozysand text-slate-800 pt-24">
+
+    <!-- 네비게이션 바 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="main.html" class="font-serif text-lg font-bold text-slate-800"># Archive_Between</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="main.html" class="text-slate-800/80">Intro</a>
+                <a href="hideout.html" class="text-slate-800/80">방구석 아지트</a>
+                <a href="world.html" class="text-slate-800/80">넓은 세상</a>
+                <a href="chef.html" class="text-slate-800/80">그 사이 (셰프)</a>
+                <a href="talk.html" class="text-apricot font-bold">티키타카 톡</a>
+            </div>
+            <div><a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs">말 걸기</a></div>
+        </div>
+    </nav>
+
+    <!-- 대화 콘솔 콘테이너 -->
+    <section class="py-16 px-6 max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl border border-slate-blue/10 overflow-hidden">
+            <div class="bg-slate-blue text-white px-6 py-4 font-bold text-sm">💡 대화 탐색 콘솔</div>
+            <div id="chat-screen" class="p-6 h-[250px] overflow-y-auto space-y-4 bg-gray-50 text-xs">
+                <div><strong>😎 아카이브:</strong> 아래 버튼을 눌러 관심 주제를 노크해보세요!</div>
+            </div>
+            
+            <div class="p-4 bg-gray-100 flex flex-col gap-2">
+                <button onclick="sendMock('⛷️ 보드나 여행 루트 정보가 궁금해요!', '겨울엔 홋카이도로 떠나고, 모든 맛집 플랜 플랜B까지 치밀하게 설계해요!')" class="text-left bg-white p-3 rounded-xl border text-xs text-slate-700 hover:border-apricot">⛷️ 여행/보드 스타일 물어보기</button>
+                <button onclick="sendMock('🍳 다음 요리 모임 시그니처는 뭔가요?', '다음번 모임에는 바삭한 치차론과 화이트 와인 페어링을 대접할게요!')" class="text-left bg-white p-3 rounded-xl border text-xs text-slate-700 hover:border-apricot">🍳 요리/페어링 모임 알아보기</button>
+            </div>
+        </div>
+
+        <!-- 소셜 복사 버튼 -->
+        <div class="mt-12 text-center">
+            <button onclick="copyId('@your_insta_here')" class="bg-white border px-6 py-3 rounded-xl shadow text-sm font-bold text-slate-700 hover:border-apricot">
+                📷 인스타그램 아이디 복사: @your_insta_here
+            </button>
+            <p id="toast" class="hidden text-xs text-apricot font-bold mt-3">클립보드에 아이디가 복사되었습니다! ☺️</p>
+        </div>
+    </section>
+
+    <script>
+        function sendMock(userMsg, replyMsg) {
+            const scr = document.getElementById('chat-screen');
+            scr.innerHTML += `<div class='text-right text-apricot'><strong>나:</strong> ${userMsg}</div>`;
+            setTimeout(() => {
+                scr.innerHTML += `<div><strong>😎 아카이브:</strong> ${replyMsg}</div>`;
+                scr.scrollTop = scr.scrollHeight;
+            }, 600);
+        }
+
+        function copyId(text) {
+            navigator.clipboard.writeText(text);
+            const t = document.getElementById('toast');
+            t.classList.remove('hidden');
+            setTimeout(() => t.classList.add('hidden'), 2500);
+        }
+    </script>
+</body>
+</html>

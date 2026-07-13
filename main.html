@@ -3,839 +3,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>넓은 세상과 방구석 아지트, 그 사이 어디쯤의 기록</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Archive_Between - 홈</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
-    <!-- FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        cozysand: '#F5F2EB',
-                        cozysandDark: '#EAE6DB',
-                        'slate-blue': '#2C3E50',
-                        apricot: '#E28743',
-                        apricotLight: '#F3A66B',
-                        darkCharcoal: '#1A252F',
-                    },
-                    fontFamily: {
-                        sans: ['Noto Sans KR', 'sans-serif'],
-                        serif: ['Lora', 'Nanum Myeongjo', 'serif'],
-                    }
+                    colors: { cozyand: '#F5F2EB', cozyandDark: '#EAE6DB', 'slate-blue': '#2C3E50', apricot: '#E28743', darkCharcoal: '#1A252F' },
+                    fontFamily: { sans: ['Noto Sans KR', 'sans-serif'], serif: ['Lora', 'serif'] }
                 }
             }
         }
     </script>
-    
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #F5F2EB;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #2C3E50;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #E28743;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        .animate-float {
-            animation: float 4s ease-in-out infinite;
-        }
-    </style>
 </head>
-<body class="bg-cozysand text-slate-800 font-sans selection:bg-apricot selection:text-white overflow-x-hidden">
+<body class="bg-cozysand text-slate-800 font-sans overflow-x-hidden pt-24">
 
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4 transition-all duration-300">
+    <!-- 공동 네비게이션 바 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="#" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot transition-colors">
+            <a href="main.html" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot transition-colors">
                 <span class="text-apricot font-sans">#</span> Archive_Between
             </a>
             <div class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="#intro" class="text-slate-800/80 hover:text-apricot transition-colors">Intro</a>
-                <a href="#hideout" class="text-slate-800/80 hover:text-apricot transition-colors">방구석 아지트</a>
-                <a href="#world" class="text-slate-800/80 hover:text-apricot transition-colors">넓은 세상</a>
-                <a href="#chef" class="text-slate-800/80 hover:text-apricot transition-colors">그 사이 (셰프)</a>
-                <a href="#talk" class="text-slate-800/80 hover:text-apricot transition-colors">티키타카 톡</a>
+                <a href="main.html" class="text-apricot font-bold">Intro</a>
+                <a href="hideout.html" class="text-slate-800/80 hover:text-apricot transition-colors">방구석 아지트</a>
+                <a href="world.html" class="text-slate-800/80 hover:text-apricot transition-colors">넓은 세상</a>
+                <a href="chef.html" class="text-slate-800/80 hover:text-apricot transition-colors">그 사이 (셰프)</a>
+                <a href="talk.html" class="text-slate-800/80 hover:text-apricot transition-colors">티키타카 톡</a>
+                <a href="test.html" class="text-slate-800/80 hover:text-apricot transition-colors">테스트</a>
             </div>
             <div>
-                <a href="#talk" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-apricot transition-colors duration-300 shadow-md hover:shadow-lg">
+                <a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-apricot transition-colors shadow-md">
                     말 걸기 <i class="fa-regular fa-paper-plane ml-1"></i>
                 </a>
             </div>
         </div>
     </nav>
 
-    <section id="intro" class="min-h-screen pt-28 pb-16 flex flex-col justify-center items-center px-6 relative overflow-hidden">
-        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-apricot/10 blur-3xl pointer-events-none"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-slate-blue/5 blur-3xl pointer-events-none"></div>
-
+    <!-- 인트로 섹션 -->
+    <section class="min-h-[80vh] flex flex-col justify-center items-center px-6 relative overflow-hidden">
         <div class="max-w-4xl text-center z-10">
-            <div class="inline-block bg-slate-blue/5 border border-slate-blue/10 text-slate-blue px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-8 animate-pulse">
+            <div class="inline-block bg-slate-blue/5 border border-slate-blue/10 text-slate-blue px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium mb-8">
                 👋 "어제 사석에서 인사 나눴던, 그 사람 맞아요!"
             </div>
-
-            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-800 tracking-tight leading-tight sm:leading-snug mb-6">
+            <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-slate-800 tracking-tight leading-tight mb-6">
                 넓은 세상과 방구석 아지트,<br>
                 <span class="relative inline-block text-apricot font-serif italic font-normal my-2">
                     그 사이 어디쯤의 기록
                     <span class="absolute bottom-1 left-0 w-full h-[6px] bg-apricot/20 -z-10"></span>
                 </span>
             </h1>
-
             <p class="font-serif text-base sm:text-lg md:text-xl text-slate-800/80 leading-relaxed max-w-2xl mx-auto mb-12">
                 "사석에서 스쳐 가듯 만난 인연이 더 깊어지는 곳.<br>
-                평소엔 조용히 깊은 취향에 침잠하다가도, <br class="hidden sm:inline">
-                어느 순간 캐리어를 끌고 몽골 사막으로, 눈 덮인 겨울 산으로 뛰어드는 사람입니다."
+                평소엔 조용히 깊은 취향에 침잠하다가도, 어느 순간 캐리어를 끌고 세계로 뛰어드는 사람입니다."
             </p>
 
+            <!-- MPA 페이지 이동 메뉴 카드 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
-                <a href="#hideout" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all duration-300 transform hover:-translate-y-1">
+                <a href="hideout.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
                     <span class="text-apricot text-2xl block mb-2">🏠</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">방구석 아지트</h3>
+                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">방구석 아지트 방문하기 &rarr;</h3>
                     <p class="text-xs text-slate-800/60 leading-normal">문명·롤·웹툰 정주행을 즐기는 깊은 집돌이 모드</p>
                 </a>
-                <a href="#world" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all duration-300 transform hover:-translate-y-1">
+                <a href="world.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
                     <span class="text-apricot text-2xl block mb-2">🧭</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">넓은 세상</h3>
+                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">넓은 세상 구경하기 &rarr;</h3>
                     <p class="text-xs text-slate-800/60 leading-normal">해외 여행과 스노보딩을 즐기는 과감한 행동가</p>
                 </a>
-                <a href="#chef" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all duration-300 transform hover:-translate-y-1">
+                <a href="chef.html" class="group bg-[#EAE6DB]/40 hover:bg-[#EAE6DB]/80 p-5 rounded-2xl border border-slate-blue/5 text-left transition-all transform hover:-translate-y-1">
                     <span class="text-apricot text-2xl block mb-2">🍳</span>
-                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">그 사이 (현실 셰프)</h3>
+                    <h3 class="font-bold text-slate-blue text-sm mb-1 group-hover:text-apricot transition-colors">현실 셰프 맛보기 &rarr;</h3>
                     <p class="text-xs text-slate-800/60 leading-normal">다채로운 요리를 즐기고 손님상을 내는 미식 크리에이티브</p>
                 </a>
             </div>
-
-            <div class="mt-16 animate-bounce">
-                <a href="#hideout" class="text-slate-blue/50 hover:text-apricot transition-colors text-sm">
-                    <span class="block mb-1 font-serif italic text-xs">scroll down</span>
-                    <i class="fa-solid fa-chevron-down"></i>
-                </a>
-            </div>
         </div>
     </section>
 
-    <section id="hideout" class="py-24 bg-[#EAE6DB]/50 border-t border-b border-slate-blue/5 px-6 relative">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-xs font-semibold text-apricot tracking-widest uppercase block mb-2">[방구석 아지트]</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-blue font-serif mb-4">전략적 몰입가와 깊은 취향</h2>
-                <p class="text-sm sm:text-base text-slate-800/70 max-w-xl mx-auto">
-                    한번 꽂히면 끝까지 파고듭니다. <br class="sm:block hidden">
-                    끝없는 성장의 희열을 주는 전략 게임부터 감동적인 서사가 살아 숨 쉬는 웹툰까지.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Left Column: Cozy Interactive Dashboard -->
-                <div class="lg:col-span-7 bg-[#F5F2EB] rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-blue/10 flex flex-col justify-between">
-                    <div>
-                        <div class="flex justify-between items-center mb-6">
-                            <div class="flex items-center space-x-2">
-                                <span class="w-3 h-3 rounded-full bg-red-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
-                                <span class="w-3 h-3 rounded-full bg-green-400"></span>
-                            </div>
-                            <span class="text-xs font-mono text-slate-blue/60 bg-slate-blue/5 px-2 py-1 rounded">hideout_console.js</span>
-                        </div>
-
-                        <h3 class="text-xl font-bold text-slate-blue mb-2">나의 아지트 장비 & 소품 클릭하기</h3>
-                        <p class="text-xs text-slate-800/60 mb-6">방구석 아지트에 놓인 소품을 터치해 무엇을 즐기는지 들여다보세요.</p>
-
-                        <div class="grid grid-cols-3 gap-3 mb-8">
-                            <!-- Monitor Item Button -->
-                            <button onclick="switchTab('game-tab', this)" id="default-tab-btn" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group">
-                                <div class="w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
-                                    <i class="fa-solid fa-desktop text-xl text-slate-blue group-hover:text-apricot"></i>
-                                </div>
-                                <span class="text-xs font-bold text-slate-blue">스팀 & PC 게임</span>
-                                <span class="text-[10px] text-slate-800/40 mt-1">문명·프로스트펑크</span>
-                            </button>
-
-                            <!-- Controller Item Button -->
-                            <button onclick="switchTab('console-tab', this)" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group">
-                                <div class="w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
-                                    <i class="fa-solid fa-gamepad text-xl text-slate-blue group-hover:text-apricot"></i>
-                                </div>
-                                <span class="text-xs font-bold text-slate-blue">대결 & 액션</span>
-                                <span class="text-[10px] text-slate-800/40 mt-1">LoL·이터널리턴</span>
-                            </button>
-
-                            <!-- Books Item Button -->
-                            <button onclick="switchTab('book-tab', this)" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group">
-                                <div class="w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
-                                    <i class="fa-solid fa-book-open text-xl text-slate-blue group-hover:text-apricot"></i>
-                                </div>
-                                <span class="text-xs font-bold text-slate-blue">성장 서사 웹툰</span>
-                                <span class="text-[10px] text-slate-800/40 mt-1">네이버·카카오</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="bg-apricot/10 rounded-2xl p-4 flex items-start space-x-3 border border-apricot/20">
-                        <span class="text-xl">🪴</span>
-                        <div class="text-xs leading-normal text-slate-blue/90">
-                            <strong>방구석 아지트 지수: 100%</strong><br>
-                            게임하면서 얻는 전략 분석 능력과 끈기를 일상 요리 플레이팅이나 모험 경로 짤 때 고스란히 발휘하고 있답니다.
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Detail Content Box displaying clicked Item Info -->
-                <div class="lg:col-span-5 flex">
-                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-blue/10 flex-1 flex flex-col justify-between">
-                        
-                        <!-- TAB 1 CONTENT -->
-                        <div id="game-tab" class="tab-content">
-                            <span class="bg-apricot/10 text-apricot text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">Strategic PC</span>
-                            <h4 class="text-xl font-bold text-slate-blue mb-3">전략적 몰입가: 문명 & 프로스트펑크</h4>
-                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
-                                아늑하게 내린 조명 아래에서, 새로운 문명을 키우거나 영하 100도 혹한의 도시 속에서 생존을 모색하는 웅장한 경영 시뮬레이션을 무척 사랑합니다. 
-                            </p>
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">🏛️</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">시드마이어의 문명 시리즈</h5>
-                                        <p class="text-[11px] text-slate-800/50">"한 턴만 더..." 밤을 지새우는 설계와 치밀한 빌드 계산</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">❄️</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">프로스트펑크 (Frostpunk)</h5>
-                                        <p class="text-[11px] text-slate-800/50">극한 상황에서 가장 효율적인 자원 배분과 선택을 이끌어내기</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">🌾</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">스타듀 밸리 (Stardew Valley)</h5>
-                                        <p class="text-[11px] text-slate-800/50">완벽한 설계형 힐링 농장 구축을 추구하는 디테일 수집가</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 2 CONTENT -->
-                        <div id="console-tab" class="tab-content hidden">
-                            <span class="bg-slate-blue/10 text-slate-blue text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">Action & Team</span>
-                            <h4 class="text-xl font-bold text-slate-blue mb-3">빠른 템포의 협동과 승부사</h4>
-                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
-                                팀원들과 실시간으로 소통하며 최상의 포지션을 찾는 긴박한 경쟁도 서슴지 않습니다. 승리를 쟁취할 때의 도파민은 최고죠!
-                            </p>
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">⚔️</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">리그 오브 레전드 (LoL)</h5>
-                                        <p class="text-[11px] text-slate-800/50">전체 맵 리딩과 오더 내리기, 정글러처럼 설계하는 것을 선호</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">🎒</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">이터널 리턴 (Eternal Return)</h5>
-                                        <p class="text-[11px] text-slate-800/50">다양한 루트 설계와 시시각각 변하는 금지구역 대응</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TAB 3 CONTENT -->
-                        <div id="book-tab" class="tab-content hidden">
-                            <span class="bg-apricot/10 text-apricot text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">成長 Webtoon</span>
-                            <h4 class="text-xl font-bold text-slate-blue mb-3">마음을 흔드는 성장 서사와 연출</h4>
-                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
-                                주인공이 한계에 부딪치고 고뇌하면서도, 끝내 연대하여 한 단계를 더 뛰어넘는 감정선 짙은 성장 웹툰을 사랑합니다.
-                            </p>
-                            <div class="space-y-3">
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">📚</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">성장 판타지 / 일상물</h5>
-                                        <p class="text-[11px] text-slate-800/50">단순 양산형 먼치킨이 아닌 디테일한 심사 서사가 담긴 작품 선호</p>
-                                    </div>
-                                </div>
-                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
-                                    <span class="text-lg">🧠</span>
-                                    <div>
-                                        <h5 class="text-xs font-bold text-slate-blue">치밀한 두뇌 싸움 & 연대</h5>
-                                        <p class="text-[11px] text-slate-800/50">캐릭터들이 서로 약점을 보완하고 진화해 나가는 연출에 깊이 꽂히는 타입</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="border-t border-slate-blue/10 pt-4 mt-6 text-right">
-                            <span class="text-xs text-slate-800/50 font-serif italic">"취향이 겹친다면, 밤샘 수다도 준비되어 있습니다!"</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="world" class="py-24 px-6 relative overflow-hidden bg-cozysand">
-        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: radial-gradient(#2C3E50 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
-
-        <div class="max-w-6xl mx-auto z-10 relative">
-            <div class="text-center mb-10">
-                <span class="text-xs font-semibold text-apricot tracking-widest uppercase block mb-2">[넓은 세상]</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-blue font-serif mb-4">문 너머, 모험 가득한 바깥세상</h2>
-                <p class="text-sm sm:text-base text-slate-800/70 max-w-xl mx-auto">
-                    방구석에만 웅크리고 있지 않습니다. 매년 두 차례 해외로 향하며<br>몽골의 고비사막부터 겨울철 짜릿한 스노보딩까지 탐험하는 순간들.
-                </p>
-            </div>
-
-            <!-- Travel Gallery Filters -->
-            <div class="flex justify-center flex-wrap gap-2 mb-10">
-                <button onclick="filterTravel('all')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-apricot text-white shadow-md">
-                    전체 보기
-                </button>
-                <button onclick="filterTravel('mongolia')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
-                    🐫 몽골 (3)
-                </button>
-                <button onclick="filterTravel('japan')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
-                    🌸 일본 (4)
-                </button>
-                <button onclick="filterTravel('hongkong')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
-                    🌃 홍콩 (2)
-                </button>
-                <button onclick="filterTravel('china')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
-                    🇨🇳 중국 (3)
-                </button>
-            </div>
-
-            <!-- Travel Diary Cards Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="travel-gallery-grid">
-                
-                <!-- 몽골 기록 1 -->
-                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
-                    <img src="images/mongolia_1.jpg" alt="몽골 은하수" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+01'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">고비사막의 끝없는 밤하늘</h4>
-                    </div>
-                </div>
-
-                <!-- 몽골 기록 2 -->
-                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
-                    <img src="images/mongolia_3.jpg" alt="승마 체험" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+03'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">홉스골에서의 자유로움</h4>
-                    </div>
-                </div>
-
-                <!-- 몽골 기록 3 -->
-                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
-                    <img src="images/mongolia_2.jpg" alt="낙타 사막 체험" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+03'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">사막을 가로질러</h4>
-                    </div>
-                </div>
-
-                <!-- 일본 기록 1 -->
-                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
-                    <img src="images/japan_1.jpg" alt="일본 교토 소도시" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+01'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">JAPAN</span>
-                        <h4 class="text-sm font-bold text-white font-serif">오키나와의 바다속 풍경</h4>
-                    </div>
-                </div>
-                <!-- 일본 기록 2 -->
-                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
-                    <img src="images/japan_2.jpg" alt="일본 훗카이도 스노우" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">JAPAN</span>
-                        <h4 class="text-sm font-bold text-white font-serif">홋카이도의 파우더 스노우</h4>
-                    </div>
-                </div>
-
-                <!-- 일본 기록 3 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
-                    <img src="images/japan_3.jpg" alt="료칸" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">JAPAN</span>
-                        <h4 class="text-sm font-bold text-white font-serif">료칸에서의 여로움</h4>
-                    </div>
-                </div>
-
-                <!-- 일본 기록 4 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
-                    <img src="images/japan_4.jpg" alt="디지니랜드" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">JAPAN</span>
-                        <h4 class="text-sm font-bold text-white font-serif">디지니랜드에서의 야경</h4>
-                    </div>
-                </div>
-
-                <!-- 중국 기록 1 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
-                    <img src="images/china_1.jpg" alt="상하이 와이탄" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">CHINA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">와이탄 메인거리의 야경</h4>
-                    </div>
-                </div>
-
-
-                 <!-- 중국 기록 2 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
-                    <img src="images/china_2.jpg" alt="상하이 동방명주탑" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">CHINA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">흐린 날에 멀리서 본 동방명주탑</h4>
-                    </div>
-                </div>
-
-                  <!-- 중국 기록 3 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
-                    <img src="images/china_3.jpg" alt="상하이 디지니랜드" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">CHINA</span>
-                        <h4 class="text-sm font-bold text-white font-serif">디지니랜드의 꽃 폭죽놀이의 시작</h4>
-                    </div>
-                </div>
-
-                  <!-- 홍콩 기록 1 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="hongkong">
-                    <img src="images/hongkong_1.jpg" alt="홍콩 야경" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Hong Kong+03'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">HONG KONG</span>
-                        <h4 class="text-sm font-bold text-white font-serif">홍콩 야경의 아름다움</h4>
-                    </div>
-                </div>
-
-                 <!-- 홍콩 기록 2 -->
-               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="hongkong">
-                    <img src="images/hongkong_2.jpg" alt="첫 식사" 
-                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Hong Kong+03'" 
-                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
-                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
-                        <span class="text-xs text-apricot font-bold">HONG KONG</span>
-                        <h4 class="text-sm font-bold text-white font-serif">잊지못할 홍콩에서의 첫 식사</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="chef" class="py-24 bg-[#EAE6DB]/40 px-6 border-t border-b border-slate-blue/5">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center mb-16">
-                <span class="text-xs font-semibold text-apricot tracking-widest uppercase block mb-2">[그 사이, 현실 셰프]</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-blue font-serif mb-4">다양한 미식을 탐험하고 나누는 즐거움</h2>
-                <p class="text-sm sm:text-base text-slate-800/70 max-w-xl mx-auto">
-                    일식, 멕시칸, 이탈리안, 한식 등 장르를 가리지 않고 제 손으로 만들어내는 것을 사랑합니다.<br class="sm:block hidden">
-                    정교한 플레이팅의 섬세함부터 사람들과 다 함께 나누는 대범한 테이블까지.
-                </p>
-            </div>
-
-            <div class="bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-blue/10 mb-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12">
-                    
-                    <!-- Left: Culinary Explorer Panel (MAIN THEME: Culinary Diversity) -->
-                    <div class="lg:col-span-5 bg-slate-blue text-white p-8 sm:p-12 flex flex-col justify-between relative overflow-hidden">
-                        <div class="absolute bottom-0 right-0 w-32 h-32 rounded-full bg-apricot/20 blur-2xl"></div>
-                        
-                        <div>
-                            <span class="text-xs text-apricot font-mono tracking-widest uppercase mb-4 block">Gastronomy Journey</span>
-                            <h3 class="text-2xl sm:text-3xl font-black font-serif leading-tight mb-6">"나에게 요리는 완벽한 크리에이티브"</h3>
-                            <p class="text-xs sm:text-sm text-white/80 leading-relaxed mb-8">
-                                "단순히 배를 채우는 조리를 넘어, 식재료 본연의 맛을 극대화하는 매칭과 그릇 위에 예술을 얹는 플레이팅을 연구합니다. 어울리는 주류 페어링까지 완성했을 때의 그 쾌감 때문에 주방에 서는 매 순간이 즐겁습니다."
-                            </p>
-                        </div>
-
-                        <div class="space-y-4">
-                            <div class="flex items-center space-x-3 bg-white/10 p-3.5 rounded-2xl">
-                                <span class="text-2xl">🌮</span>
-                                <div>
-                                    <h4 class="text-xs font-bold text-white">글로벌 미식 아카이브</h4>
-                                    <p class="text-[10px] text-white/60">일식 소도시 맛집부터 이국적인 타코까지 폭넓은 요리 시도</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center space-x-3 bg-white/10 p-3.5 rounded-2xl">
-                                <span class="text-2xl">🍷</span>
-                                <div>
-                                    <h4 class="text-xs font-bold text-white">디테일한 플레이팅 & 페어링</h4>
-                                    <p class="text-[10px] text-white/60">시각과 미각, 그리고 한 잔의 술이 조화되는 테이블 세팅</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Right: Interactive Menu Plate List -->
-                    <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between bg-white">
-                        <div>
-                            <h4 class="text-lg font-bold text-slate-blue mb-2">방구석 미식회 시그니처 플레이트</h4>
-                            <p class="text-xs text-slate-800/60 mb-8">취향에 따라 정성껏 다듬어 손님상에 내어놓는 저만의 애정 요리들입니다.</p>
-
-                            <div class="space-y-4">
-                                <!-- Dish 1 -->
-                                <div onclick="toggleRecipe('recipe-1')" class="group cursor-pointer border border-slate-blue/5 hover:border-apricot/30 bg-[#F5F2EB]/50 hover:bg-[#F5F2EB]/90 p-4 rounded-2xl transition-all">
-                                    <div class="flex justify-between items-center">
-                                        <div class="flex items-center space-x-3">
-                                            <span class="text-2xl">🥓</span>
-                                            <div>
-                                                <h5 class="text-sm font-bold text-slate-blue group-hover:text-apricot transition-colors">바삭한 삼겹 치차론 (Chicharrón)</h5>
-                                                <p class="text-[11px] text-slate-800/50">겉바속촉 극강의 식감을 자아내는 스페인식 튀김 삼겹살</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs text-slate-blue/40 font-mono flex items-center gap-1 group-hover:text-apricot transition-colors">
-                                            비법 보기 <i class="fa-solid fa-chevron-right text-[10px] transition-transform duration-300 group-hover:translate-x-1" id="chevron-recipe-1"></i>
-                                        </span>
-                                    </div>
-                                    <div id="recipe-1" class="hidden mt-3 pt-3 border-t border-slate-blue/10 text-xs text-slate-800/70 leading-relaxed pl-9">
-                                        삼겹살의 수분을 완전히 빼내고, 껍질 부위에 아주 균일한 칼집을 내어 고온에서 튀기듯 겉바속촉 질감을 완성합니다.
-                                    </div>
-                                </div>
-
-                                <!-- Dish 2 -->
-                                <div onclick="toggleRecipe('recipe-2')" class="group cursor-pointer border border-slate-blue/5 hover:border-apricot/30 bg-[#F5F2EB]/50 hover:bg-[#F5F2EB]/90 p-4 rounded-2xl transition-all">
-                                    <div class="flex justify-between items-center">
-                                        <div class="flex items-center space-x-3">
-                                            <span class="text-2xl">🥑</span>
-                                            <div>
-                                                <h5 class="text-sm font-bold text-slate-blue group-hover:text-apricot transition-colors">프레시 라임 과카몰리 (Guacamole)</h5>
-                                                <p class="text-[11px] text-slate-800/50">라임즙의 산미와 잘 익은 아보카도의 녹진함이 만드는 페어링</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs text-slate-blue/40 font-mono flex items-center gap-1 group-hover:text-apricot transition-colors">
-                                            비법 보기 <i class="fa-solid fa-chevron-right text-[10px] transition-transform duration-300 group-hover:translate-x-1" id="chevron-recipe-2"></i>
-                                        </span>
-                                    </div>
-                                    <div id="recipe-2" class="hidden mt-3 pt-3 border-t border-slate-blue/10 text-xs text-slate-800/70 leading-relaxed pl-9">
-                                        으깬 아보카도에 생고수, 프레시 라임즙을 듬뿍 넣어 지방의 무거운 끝맛을 상큼하게 잡아냅니다. 나초나 타코에 필수 페어링입니다.
-                                    </div>
-                                </div>
-
-                                <!-- Dish 3 -->
-                                <div onclick="toggleRecipe('recipe-3')" class="group cursor-pointer border border-slate-blue/5 hover:border-apricot/30 bg-[#F5F2EB]/50 hover:bg-[#F5F2EB]/90 p-4 rounded-2xl transition-all">
-                                    <div class="flex justify-between items-center">
-                                        <div class="flex items-center space-x-3">
-                                            <span class="text-2xl">🌮</span>
-                                            <div>
-                                                <h5 class="text-sm font-bold text-slate-blue group-hover:text-apricot transition-colors">멕시칸 비어 가든 수제 타코</h5>
-                                                <p class="text-[11px] text-slate-800/50">불향 가득한 직화 또띠아와 매콤한 살사 소스 조합</p>
-                                            </div>
-                                        </div>
-                                        <span class="text-xs text-slate-blue/40 font-mono flex items-center gap-1 group-hover:text-apricot transition-colors">
-                                            비법 보기 <i class="fa-solid fa-chevron-right text-[10px] transition-transform duration-300 group-hover:translate-x-1" id="chevron-recipe-3"></i>
-                                        </span>
-                                    </div>
-                                    <div id="recipe-3" class="hidden mt-3 pt-3 border-t border-slate-blue/10 text-xs text-slate-800/70 leading-relaxed pl-9">
-                                        살짝 그을린 또띠아 위로 손수 배합한 오리지널 향신료 시즈닝 고기와 토마토 살사를 조합해 정통 맥시칸의 무드를 가볍게 재현합니다.
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="mt-8 bg-slate-blue/5 p-4 rounded-2xl border border-slate-blue/10 text-center">
-                            <span class="text-xs font-semibold text-slate-blue">🍷 "사석에서 마음이 맞은 분은, 언제든 이 아지트 식탁으로 초대합니다."</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- SUB-STORY: 50인분 대량 요리 번외 경험 -->
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-blue/10 shadow-lg">
-                <div class="flex flex-col md:flex-row items-center gap-6">
-                    <div class="flex-1">
-                        <span class="text-xs text-apricot font-mono tracking-widest uppercase mb-1.5 block">Catering Fun Story</span>
-                        <h4 class="text-lg font-bold text-slate-blue mb-3">🍳 또 하나의 유쾌한 모험: 50인분 대량 조리의 추억</h4>
-                        <p class="text-xs sm:text-sm text-slate-800/70 leading-relaxed">
-                            엠티나 동아리 단체 합숙 날, 가볍게 맛있는 고기를 해 주겠노라 던진 제안이 커져 무려 50인분 분량의 대규모 조리를 혼자서 기분 좋게 리드했던 재미있는 경험이 있습니다. 대형 솥의 화력을 제어하며 왁자지껄한 축제 분위기 속에 맛있고 풍성한 밥상을 나눴던 대범한 활기 그 자체를 즐겼던 순간이었습니다.
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="talk" class="py-24 px-6 bg-cozysand relative overflow-hidden">
-        <div class="absolute top-1/2 left-0 w-full h-[1px] bg-slate-blue/5 -translate-y-1/2"></div>
-        
-        <div class="max-w-4xl mx-auto z-10 relative">
-            <div class="text-center mb-12">
-                <span class="text-xs font-semibold text-apricot tracking-widest uppercase block mb-2">[아카이브를 나가며]</span>
-                <h2 class="text-3xl sm:text-4xl font-black text-slate-blue font-serif mb-4">다음엔 우리 무슨 얘기 할까요?</h2>
-                <p class="text-sm sm:text-base text-slate-800/70 max-w-xl mx-auto">
-                    사석에서 만난 가벼운 첫 수다를 넘어,<br>우리가 바로 시작해 볼 수 있는 취향 저격 대화 주제들을 던져드립니다.
-                </p>
-            </div>
-
-            <!-- Interactive Messaging Console -->
-            <div class="bg-white rounded-3xl shadow-xl border border-slate-blue/10 overflow-hidden max-w-2xl mx-auto">
-                <!-- Chat Frame Header -->
-                <div class="bg-slate-blue text-white px-6 py-4 flex items-center justify-between">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-10 h-10 rounded-full bg-apricot flex items-center justify-center font-bold text-white shadow-md">
-                            💡
-                        </div>
-                        <div>
-                            <h4 class="text-sm font-bold">대화 탐색기</h4>
-                            <p class="text-[10px] text-white/70">가상 메시지 전송 기능 활성화 (온라인)</p>
-                        </div>
-                    </div>
-                    <span class="text-xs bg-white/10 px-2 py-1 rounded-md text-white/80 font-mono">Archive Chat</span>
-                </div>
-
-                <!-- Chat Dialog Area -->
-                <div id="chat-screen" class="p-6 h-[280px] overflow-y-auto space-y-4 bg-[#F5F2EB]/30">
-                    <div class="flex items-start space-x-2.5">
-                        <div class="w-8 h-8 rounded-full bg-slate-blue flex items-center justify-center text-xs text-white">😎</div>
-                        <div class="bg-[#F5F2EB] text-slate-blue text-xs p-3.5 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm">
-                            어제 대화 무척 유쾌했어요! 혹시 저와 더 나누고 싶은 공통분모가 있으신가요? 아래 노란 질문 버튼 중 하나를 클릭해 보세요. 미리 대답을 들려드릴게요!
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Suggestion Button List -->
-                <div class="p-4 border-t border-slate-blue/10 bg-[#F5F2EB]/40">
-                    <p class="text-[11px] text-slate-blue/60 mb-2.5 font-bold">궁금한 취향 노크하기:</p>
-                    <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
-                        <button onclick="sendMockMessage('보드 타는 곳이나 여행 계획 궁금해요! 같이 수다 떨어봐요.', 'board')" class="text-left text-xs bg-white border border-slate-blue/10 hover:border-apricot hover:text-apricot px-3.5 py-2.5 rounded-xl text-slate-blue font-medium transition-all shadow-sm">
-                            ⛷️ "보드는 어디로 가며 여행 루트는 어찌 짜나요?"
-                        </button>
-                        <button onclick="sendMockMessage('50인분 수육 마스터님, 다음 메뉴나 플레이팅 노하우도 있나요?', 'cooking')" class="text-left text-xs bg-white border border-slate-blue/10 hover:border-apricot hover:text-apricot px-3.5 py-2.5 rounded-xl text-slate-blue font-medium transition-all shadow-sm">
-                            🥩 "다음 플레이팅과 요리 모임 비결은요?"
-                        </button>
-                        <button onclick="sendMockMessage('게임 랭킹이나 롤, 스팀 빌드 공유 좀 해주세요!', 'game')" class="text-left text-xs bg-white border border-slate-blue/10 hover:border-apricot hover:text-apricot px-3.5 py-2.5 rounded-xl text-slate-blue font-medium transition-all shadow-sm">
-                            🎮 "이터널 리턴이랑 롤, 다른 게임 같이해요!"
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Connect Channels (Instagram / Kakao) -->
-            <div class="mt-16 text-center">
-                <p class="text-xs text-slate-800/60 mb-6 font-serif italic">"취향이 찌릿하고 통했거나, 좀 더 오프라인에서 긴 수다를 하고 싶다면 커피나 맥주 한잔해요!"</p>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    
-                    <button onclick="copyToClipboard('@your_insta_here')" class="group relative flex items-center space-x-2.5 bg-white border border-slate-blue/10 hover:border-apricot px-6 py-3.5 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5">
-                        <i class="fa-brands fa-instagram text-xl text-apricot group-hover:scale-110 transition-transform"></i>
-                        <div class="text-left">
-                            <span class="text-[9px] text-slate-800/40 block">인스타그램 아이디 카피</span>
-                            <span class="text-sm font-bold text-slate-blue">@your_insta_here</span>
-                        </div>
-                    </button>
-
-                    <a href="https://open.kakao.com/" target="_blank" class="group flex items-center space-x-2.5 bg-[#FEE500] hover:bg-[#FEE500]/90 px-6 py-3.5 rounded-2xl shadow-md transition-all transform hover:-translate-y-0.5">
-                        <i class="fa-solid fa-comment text-xl text-[#1E1E1C] group-hover:scale-110 transition-transform"></i>
-                        <div class="text-left">
-                            <span class="text-[9px] text-[#1E1E1C]/60 block">1:1 익명 편한 대화방</span>
-                            <span class="text-sm font-bold text-[#1E1E1C]">오픈 카카오톡 바로가기</span>
-                        </div>
-                    </a>
-                </div>
-                <p id="alert-toast" class="opacity-0 transition-opacity duration-300 text-xs text-apricot font-bold mt-4">인스타그램 아이디가 클립보드에 복사되었습니다! 인스타 디엠 환영합니다 ☺️</p>
-            </div>
-        </div>
-    </section>
-
-    <footer class="bg-darkCharcoal text-[#EAE6DB] py-16 px-6 border-t border-slate-blue/20">
+    <!-- 공동 푸터 -->
+    <footer class="bg-darkCharcoal text-[#EAE6DB] py-16 px-6 mt-12">
         <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
             <div class="text-center md:text-left">
                 <span class="font-serif text-xl font-bold text-apricot"># Archive_Between</span>
-                <p class="text-xs text-[#EAE6DB]/60 mt-2 max-w-sm">"방구석 아지트와 넓은 세상, 그 사이의 온전한 기록. 사석에서 시작된 가벼운 연결이 즐겁고 든든한 일상의 절친으로 남기를 바랍니다."</p>
+                <p class="text-xs text-[#EAE6DB]/60 mt-2 max-w-sm">방구석 아지트와 넓은 세상, 그 사이의 온전한 기록입니다.</p>
             </div>
             <div class="flex space-x-6 text-sm text-[#EAE6DB]/80">
-                <a href="#intro" class="hover:text-apricot transition-colors">Intro</a>
-                <a href="#hideout" class="hover:text-apricot transition-colors">방구석 아지트</a>
-                <a href="#world" class="hover:text-apricot transition-colors">넓은 세상</a>
-                <a href="#chef" class="hover:text-apricot transition-colors">그 사이</a>
+                <a href="main.html" class="hover:text-apricot">Intro</a>
+                <a href="hideout.html" class="hover:text-apricot">방구석 아지트</a>
+                <a href="world.html" class="hover:text-apricot">넓은 세상</a>
+                <a href="chef.html" class="hover:text-apricot">그 사이</a>
             </div>
         </div>
-        <div class="max-w-5xl mx-auto border-t border-[#EAE6DB]/10 mt-12 pt-6 text-center flex flex-col sm:flex-row justify-between items-center text-[11px] text-[#EAE6DB]/40 gap-4">
-            <span>&copy; 2026 Archive_Between. All rights reserved.</span>
-            <span>Created for initial connection and cozy storytelling.</span>
-        </div>
     </footer>
-
-    <script>
-        // Tab switching logic for the "Hideout Desk Setup"
-        function switchTab(tabId, buttonElement) {
-            const contents = document.querySelectorAll('.tab-content');
-            contents.forEach(content => {
-                content.classList.add('hidden');
-            });
-
-            document.getElementById(tabId).classList.remove('hidden');
-
-            const buttons = document.querySelectorAll('.desk-item-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('border-apricot', 'bg-apricot/5');
-            });
-
-            buttonElement.classList.add('border-apricot', 'bg-apricot/5');
-        }
-
-        // Travel Gallery Category Filtering Logic
-        function filterTravel(category) {
-            const items = document.querySelectorAll('.travel-item');
-            const btns = document.querySelectorAll('.travel-filter-btn');
-            
-            // Highlight active button
-            btns.forEach(btn => {
-                btn.classList.remove('bg-apricot', 'text-white', 'shadow-md');
-                btn.classList.add('bg-white', 'text-slate-blue', 'border-slate-blue/5');
-            });
-            event.target.classList.remove('bg-white', 'text-slate-blue', 'border-slate-blue/5');
-            event.target.classList.add('bg-apricot', 'text-white', 'shadow-md');
-
-            // Show/Hide items with smooth fade transitions
-            items.forEach(item => {
-                if (category === 'all' || item.getAttribute('data-category') === category) {
-                    item.style.display = "block";
-                    setTimeout(() => {
-                        item.style.opacity = "1";
-                        item.style.transform = "scale(1)";
-                    }, 50);
-                } else {
-                    item.style.opacity = "0";
-                    item.style.transform = "scale(0.95)";
-                    setTimeout(() => {
-                        item.style.display = "none";
-                    }, 300);
-                }
-            });
-        }
-
-        // Initialize default UI settings
-        window.onload = function() {
-            const defaultBtn = document.getElementById('default-tab-btn');
-            if (defaultBtn) {
-                switchTab('game-tab', defaultBtn);
-            }
-        };
-
-        // Toggle detailed recipe view
-        function toggleRecipe(id) {
-            const recipeDiv = document.getElementById(id);
-            const chevron = document.getElementById('chevron-' + id);
-            
-            if (recipeDiv.classList.contains('hidden')) {
-                recipeDiv.classList.remove('hidden');
-                if (chevron) chevron.style.transform = "rotate(90deg)";
-            } else {
-                recipeDiv.classList.add('hidden');
-                if (chevron) chevron.style.transform = "rotate(0deg)";
-            }
-        }
-
-        // Simulated chat interaction responses
-        const mockReplies = {
-            board: "겨울엔 무조건 강원도나 홋카이도로 떠납니다! 정적으로 방에 박혀 설계하는 것을 좋아하다가도, 설산에서 몸을 낮추며 1초의 찰나를 통과할 때의 대비감이 참 좋거든요. 여행 갈 때는 모든 주차장 동선과 예비 맛집까지 3단계 리스크 플랜을 짜고 움직여요. 몽골이나 오로라 투어 얘기도 디엠에서 더 풀어드릴게요! ❄️",
-            cooking: "비결은 주방 화력과 시간의 분배(마치 마스터 시뮬레이터처럼)에 있습니다. 요리는 저에게 완전한 '정(靜)의 크리에이티브'예요. 이번에 친구분들이랑 모임할 때 가볍게 화이트 와인 페어링 치즈보드나 치차론 준비하겠습니다. 취향 소통하며 디쉬 메뉴판 같이 골라볼까요? 🥑",
-            game: "대환영입니다! 이터널 리턴은 포지션과 전략 마이크 켜고 소통하며 팀 랭크 올릴 때 최고의 희열을 줘요. 문명6나 스타듀밸리 같은 소유형 전략 게임도 고인물 수준이라 같이하시면 멀티플레이 완벽하게 캐리해 드릴 수 있습니다. 디코나 카톡오픈쳇 누르셔서 즉시 스쿼드 구상하시죠! 🎮"
-        };
-
-        function sendMockMessage(userText, topic) {
-            const chatScreen = document.getElementById('chat-screen');
-
-            // User Chat Bubble
-            const userBubble = document.createElement('div');
-            userBubble.className = "flex items-start justify-end space-x-2.5";
-            userBubble.innerHTML = `
-                <div class="bg-apricot text-white text-xs p-3.5 rounded-2xl rounded-tr-none max-w-[80%] shadow-sm font-medium">
-                    ${userText}
-                </div>
-            `;
-            chatScreen.appendChild(userBubble);
-            chatScreen.scrollTop = chatScreen.scrollHeight;
-
-            // Typing Indicator
-            const typingBubble = document.createElement('div');
-            typingBubble.className = "flex items-start space-x-2.5";
-            typingBubble.id = "typing-temp";
-            typingBubble.innerHTML = `
-                <div class="w-8 h-8 rounded-full bg-slate-blue flex items-center justify-center text-xs text-white">😎</div>
-                <div class="bg-[#F5F2EB] text-slate-blue/60 text-xs p-3 rounded-2xl rounded-tl-none shadow-sm italic animate-pulse">
-                    답장 작성 중...
-                </div>
-            `;
-            chatScreen.appendChild(typingBubble);
-            chatScreen.scrollTop = chatScreen.scrollHeight;
-
-            // Host Reply with small delay
-            setTimeout(() => {
-                const typingTemp = document.getElementById('typing-temp');
-                if (typingTemp) {
-                    typingTemp.remove();
-                }
-
-                const replyBubble = document.createElement('div');
-                replyBubble.className = "flex items-start space-x-2.5";
-                replyBubble.innerHTML = `
-                    <div class="w-8 h-8 rounded-full bg-slate-blue flex items-center justify-center text-xs text-white">😎</div>
-                    <div class="bg-[#F5F2EB] text-slate-blue text-xs p-3.5 rounded-2xl rounded-tl-none max-w-[80%] shadow-sm leading-relaxed">
-                        ${mockReplies[topic]}
-                    </div>
-                `;
-                chatScreen.appendChild(replyBubble);
-                chatScreen.scrollTop = chatScreen.scrollHeight;
-            }, 1000);
-        }
-
-        // Clipboard copying for instagram
-        function copyToClipboard(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            document.body.appendChild(textarea);
-            textarea.select();
-            document.execCommand('copy');
-            document.body.removeChild(textarea);
-
-            const toast = document.getElementById('alert-toast');
-            toast.classList.remove('opacity-0');
-            toast.classList.add('opacity-100');
-
-            setTimeout(() => {
-                toast.classList.remove('opacity-100');
-                toast.classList.add('opacity-0');
-            }, 3500);
-        }
-    </script>
 </body>
 </html>

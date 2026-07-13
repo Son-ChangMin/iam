@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive_Between - 방구석 아지트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cozyand: '#F5F2EB', cozyandDark: '#EAE6DB', 'slate-blue': '#2C3E50', apricot: '#E28743', darkCharcoal: '#1A252F' },
+                    fontFamily: { sans: ['Noto Sans KR', 'sans-serif'], serif: ['Lora', 'serif'] }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cozysand text-slate-800 font-sans overflow-x-hidden pt-24">
+
+    <!-- 네비게이션 바 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="main.html" class="font-serif text-lg font-bold tracking-tight text-slate-800 hover:text-apricot">
+                <span class="text-apricot font-sans">#</span> Archive_Between
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="main.html" class="text-slate-800/80 hover:text-apricot">Intro</a>
+                <a href="hideout.html" class="text-apricot font-bold">방구석 아지트</a>
+                <a href="world.html" class="text-slate-800/80 hover:text-apricot">넓은 세상</a>
+                <a href="chef.html" class="text-slate-800/80 hover:text-apricot">그 사이 (셰프)</a>
+                <a href="talk.html" class="text-slate-800/80 hover:text-apricot">티키타카 톡</a>
+                <a href="test.html" class="text-slate-800/80 hover:text-apricot transition-colors">테스트</a>
+            </div>
+            <div><a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs font-semibold hover:bg-apricot shadow-md">말 걸기 &rarr;</a></div>
+        </div>
+    </nav>
+
+    <!-- 본문 컨텐츠 -->
+    <section id="hideout" class="py-24 bg-[#EAE6DB]/50 border-t border-b border-slate-blue/5 px-6 relative">
+        <div class="text-center mb-12">
+            <span class="text-xs font-semibold text-apricot tracking-widest uppercase block mb-2">[방구석 아지트]</span>
+            <h2 class="text-2xl sm:text-4xl font-black text-slate-blue font-serif mb-4">전략적 몰입가와 깊은 취향</h2>
+        </div>
+        
+        <div class="max-w-5xl mx-auto">
+            <!-- 중복 grid 태그 제거 후 단일 grid 레이아웃 선언 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Left Column: Cozy Interactive Dashboard -->
+                <div class="lg:col-span-7 bg-[#F5F2EB] rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-blue/10 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-center mb-6">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-400"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-400"></span>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-blue mb-2">나의 아지트 장비 & 소품 클릭하기</h3>
+                        <p class="text-xs text-slate-800/60 mb-6">방구석 아지트에 놓인 소품을 터치해 무엇을 즐기는지 들여다보세요.</p>
+
+                        <div class="grid grid-cols-3 gap-3 mb-8">
+                            <!-- Monitor Item Button -->
+                            <button onclick="switchTab('game-tab', this)" id="default-tab-btn" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-apricot bg-apricot/5 transition-all group">
+                                <div class="w-12 h-12 rounded-full bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
+                                    <i class="fa-solid fa-desktop text-xl text-apricot"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-blue">스팀 & PC 게임</span>
+                                <span class="text-[10px] text-slate-800/40 mt-1">문명·프로스트펑크</span>
+                            </button>
+
+                            <!-- Controller Item Button -->
+                            <button onclick="switchTab('console-tab', this)" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group">
+                                <div class="w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
+                                    <i class="fa-solid fa-gamepad text-xl text-slate-blue group-hover:text-apricot"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-blue">대결 & 액션</span>
+                                <span class="text-[10px] text-slate-800/40 mt-1">LoL·이터널리턴</span>
+                            </button>
+
+                            <!-- Books Item Button -->
+                            <button onclick="switchTab('book-tab', this)" class="desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group">
+                                <div class="w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors">
+                                    <i class="fa-solid fa-book-open text-xl text-slate-blue group-hover:text-apricot"></i>
+                                </div>
+                                <span class="text-xs font-bold text-slate-blue">성장 서사 웹툰</span>
+                                <span class="text-[10px] text-slate-800/40 mt-1">네이버·카카오</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-apricot/10 rounded-2xl p-4 flex items-start space-x-3 border border-apricot/20">
+                        <span class="text-xl">🪴</span>
+                        <div class="text-xs leading-normal text-slate-blue/90">
+                            <strong>방구석 아지트 지수: 100%</strong><br>
+                            게임하면서 얻는 전략 분석 능력과 끈기를 일상 요리 플레이팅이나 모험 경로 짤 때 고스란히 발휘하고 있답니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Detail Content Box displaying clicked Item Info -->
+                <div class="lg:col-span-5 flex">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-blue/10 flex-1 flex flex-col justify-between">
+                        
+                        <!-- TAB 1 CONTENT -->
+                        <div id="game-tab" class="tab-content">
+                            <span class="bg-apricot/10 text-apricot text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">Strategic PC</span>
+                            <h4 class="text-xl font-bold text-slate-blue mb-3">전략적 몰입가: 문명 & 프로스트펑크</h4>
+                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
+                                아늑하게 내린 조명 아래에서, 새로운 문명을 키우거나 영하 100도 혹한의 도시 속에서 생존을 모색하는 웅장한 경영 시뮬레이션을 무척 사랑합니다. 
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">🏛️</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">시드마이어의 문명 시리즈</h5>
+                                        <p class="text-[11px] text-slate-800/50">"한 턴만 더..." 밤을 지새우는 설계와 치밀한 빌드 계산</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">❄️</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">프로스트펑크 (Frostpunk)</h5>
+                                        <p class="text-[11px] text-slate-800/50">극한 상황에서 가장 효율적인 자원 배분과 선택을 이끌어내기</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">🌾</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">스타듀 밸리 (Stardew Valley)</h5>
+                                        <p class="text-[11px] text-slate-800/50">완벽한 설계형 힐링 농장 구축을 추구하는 디테일 수집가</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2 CONTENT -->
+                        <div id="console-tab" class="tab-content hidden">
+                            <span class="bg-slate-blue/10 text-slate-blue text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">Action & Team</span>
+                            <h4 class="text-xl font-bold text-slate-blue mb-3">빠른 템포의 협동과 승부사</h4>
+                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
+                                팀원들과 실시간으로 소통하며 최상의 포지션을 찾는 긴박한 경쟁도 서슴지 않습니다. 승리를 쟁취할 때의 도파민은 최고죠!
+                            </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">⚔️</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">리그 오브 레전드 (LoL)</h5>
+                                        <p class="text-[11px] text-slate-800/50">전체 맵 리딩과 오더 내리기, 정글러처럼 설계하는 것을 선호</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">🎒</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">이터널 리턴 (Eternal Return)</h5>
+                                        <p class="text-[11px] text-slate-800/50">다양한 루트 설계와 시시각각 변하는 금지구역 대응</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3 CONTENT -->
+                        <div id="book-tab" class="tab-content hidden">
+                            <span class="bg-apricot/10 text-apricot text-[11px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider block w-max mb-4">成長 Webtoon</span>
+                            <h4 class="text-xl font-bold text-slate-blue mb-3">마음을 흔드는 성장 서사와 연출</h4>
+                            <p class="text-sm text-slate-800/70 leading-relaxed mb-6">
+                                주인공이 한계에 부딪치고 고뇌하면서도, 끝내 연대하여 한 단계를 더 뛰어넘는 감정선 짙은 성장 웹툰을 사랑합니다.
+                              </p>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">📚</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">성장 판타지 / 일상물</h5>
+                                        <p class="text-[11px] text-slate-800/50">단순 양산형 먼치킨이 아닌 디테일한 심사 서사가 담긴 작품 선호</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 bg-cozysand p-3 rounded-xl">
+                                    <span class="text-lg">🧠</span>
+                                    <div>
+                                        <h5 class="text-xs font-bold text-slate-blue">치밀한 두뇌 싸움 & 연대</h5>
+                                        <p class="text-[11px] text-slate-800/50">캐릭터들이 서로 약점을 보완하고 진화해 나가는 연출에 깊이 꽂히는 타입</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-blue/10 pt-4 mt-6 text-right">
+                            <span class="text-xs text-slate-800/50 font-serif italic">"취향이 겹친다면, 밤샘 수다도 준비되어 있습니다!"</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div> <!-- 그리드 끝 -->
+        </div>
+    </section>
+
+    <footer class="bg-darkCharcoal text-[#EAE6DB] py-12 px-6 text-center text-xs">
+        &copy; 2026 Archive_Between. All rights reserved.
+    </footer>
+
+    <!-- 수정된 다이나믹 탭 제어 스크립트 -->
+    <script>
+        function switchTab(tabId, buttonElement) {
+            // 1. 모든 컨텐츠 가리기
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.add('hidden'));
+            
+            // 2. 선택한 컨텐츠만 보이기
+            document.getElementById(tabId).classList.remove('hidden');
+            
+            // 3. 모든 버튼 스타일을 비활성화(기본 흰색) 상태로 초기화 및 내부 아이콘 스타일 복구
+            document.querySelectorAll('.desk-item-btn').forEach(btn => {
+                btn.className = "desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-slate-blue/10 bg-white hover:border-apricot hover:bg-apricot/5 transition-all group";
+                const iconContainer = btn.querySelector('.w-12');
+                const icon = btn.querySelector('i');
+                if (iconContainer) iconContainer.className = "w-12 h-12 rounded-full bg-slate-blue/5 group-hover:bg-apricot/10 flex items-center justify-center mb-3 transition-colors";
+                if (icon) icon.className = icon.className.replace('text-apricot', 'text-slate-blue');
+            });
+            
+            // 4. 클릭된 활성 버튼만 오렌지색(apricot)으로 확실하게 하이라이트 부여
+            buttonElement.className = "desk-item-btn flex flex-col items-center justify-center p-4 rounded-xl border border-apricot bg-apricot/5 transition-all group";
+            const activeIconContainer = buttonElement.querySelector('.w-12');
+            const activeIcon = buttonElement.querySelector('i');
+            if (activeIconContainer) activeIconContainer.className = "w-12 h-12 rounded-full bg-apricot/10 flex items-center justify-center mb-3 transition-colors";
+            if (activeIcon) activeIcon.className = activeIcon.className.replace('text-slate-blue', 'text-apricot');
+        }
+    </script>
+</body>
+</html>

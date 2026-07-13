@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive_Between - 넓은 세상</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { cozyand: '#F5F2EB', cozyandDark: '#EAE6DB', 'slate-blue': '#2C3E50', apricot: '#E28743', darkCharcoal: '#1A252F' }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cozysand text-slate-800 pt-24">
+
+    <!-- 네비게이션 바 -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <a href="main.html" class="font-serif text-lg font-bold text-slate-800"># Archive_Between</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="main.html" class="text-slate-800/80">Intro</a>
+                <a href="hideout.html" class="text-slate-800/80">방구석 아지트</a>
+                <a href="world.html" class="text-apricot font-bold">넓은 세상</a>
+                <a href="chef.html" class="text-slate-800/80">그 사이 (셰프)</a>
+                <a href="talk.html" class="text-slate-800/80">티키타카 톡</a>
+            </div>
+            <div><a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs">말 걸기</a></div>
+        </div>
+    </nav>
+
+    <!-- 갤러리 섹션 -->
+    <section class="py-16 px-6 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-xs font-semibold text-apricot tracking-widest block mb-2">[넓은 세상]</span>
+            <h2 class="text-3xl font-black text-slate-blue font-serif mb-4">문 너머, 모험 가득한 바깥세상</h2>
+        </div>
+
+        <!-- Travel Gallery Filters -->
+            <div class="flex justify-center flex-wrap gap-2 mb-10">
+                <button onclick="filterTravel('all')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-apricot text-white shadow-md">
+                    전체 보기
+                </button>
+                <button onclick="filterTravel('mongolia')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
+                    🐫 몽골 (3)
+                </button>
+                <button onclick="filterTravel('japan')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
+                    🌸 일본 (4)
+                </button>
+                <button onclick="filterTravel('hongkong')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
+                    🌃 홍콩 (2)
+                </button>
+                <button onclick="filterTravel('china')" class="travel-filter-btn px-5 py-2 rounded-full text-xs font-bold transition-all bg-white text-slate-blue hover:bg-apricot/10 border border-slate-blue/5">
+                    🇨🇳 중국 (3)
+                </button>
+            </div>
+
+            <!-- Travel Diary Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="travel-gallery-grid">
+                
+                <!-- 몽골 기록 1 -->
+                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
+                    <img src="images/mongolia_1.jpg" alt="몽골 은하수" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+01'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">고비사막의 끝없는 밤하늘</h4>
+                    </div>
+                </div>
+
+                <!-- 몽골 기록 2 -->
+                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
+                    <img src="images/mongolia_3.jpg" alt="승마 체험" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+03'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">홉스골에서의 자유로움</h4>
+                    </div>
+                </div>
+
+                <!-- 몽골 기록 3 -->
+                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="mongolia">
+                    <img src="images/mongolia_2.jpg" alt="낙타 사막 체험" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/2C3E50/E28743?text=Mongolia+03'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">MONGOLIA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">사막을 가로질러</h4>
+                    </div>
+                </div>
+
+                <!-- 일본 기록 1 -->
+                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
+                    <img src="images/japan_1.jpg" alt="일본 교토 소도시" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+01'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">JAPAN</span>
+                        <h4 class="text-sm font-bold text-white font-serif">오키나와의 바다속 풍경</h4>
+                    </div>
+                </div>
+                <!-- 일본 기록 2 -->
+                <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
+                    <img src="images/japan_2.jpg" alt="일본 훗카이도 스노우" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">JAPAN</span>
+                        <h4 class="text-sm font-bold text-white font-serif">홋카이도의 파우더 스노우</h4>
+                    </div>
+                </div>
+
+                <!-- 일본 기록 3 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
+                    <img src="images/japan_3.jpg" alt="료칸" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">JAPAN</span>
+                        <h4 class="text-sm font-bold text-white font-serif">료칸에서의 여로움</h4>
+                    </div>
+                </div>
+
+                <!-- 일본 기록 4 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="japan">
+                    <img src="images/japan_4.jpg" alt="디지니랜드" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Japan+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">JAPAN</span>
+                        <h4 class="text-sm font-bold text-white font-serif">디지니랜드에서의 야경</h4>
+                    </div>
+                </div>
+
+                <!-- 중국 기록 1 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
+                    <img src="images/china_1.jpg" alt="상하이 와이탄" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">CHINA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">와이탄 메인거리의 야경</h4>
+                    </div>
+                </div>
+
+
+                 <!-- 중국 기록 2 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
+                    <img src="images/china_2.jpg" alt="상하이 동방명주탑" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">CHINA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">흐린 날에 멀리서 본 동방명주탑</h4>
+                    </div>
+                </div>
+
+                  <!-- 중국 기록 3 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="china">
+                    <img src="images/china_3.jpg" alt="상하이 디지니랜드" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=China+02'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">CHINA</span>
+                        <h4 class="text-sm font-bold text-white font-serif">디지니랜드의 꽃 폭죽놀이의 시작</h4>
+                    </div>
+                </div>
+
+                  <!-- 홍콩 기록 1 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="hongkong">
+                    <img src="images/hongkong_1.jpg" alt="홍콩 야경" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Hong Kong+03'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">HONG KONG</span>
+                        <h4 class="text-sm font-bold text-white font-serif">홍콩 야경의 아름다움</h4>
+                    </div>
+                </div>
+
+                 <!-- 홍콩 기록 2 -->
+               <div class="travel-item group relative overflow-hidden rounded-2xl aspect-[4/3] bg-white border border-slate-blue/10 shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl" data-category="hongkong">
+                    <img src="images/hongkong_2.jpg" alt="첫 식사" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/600x450/E28743/2C3E50?text=Hong Kong+03'" 
+                         class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gradient-to-t from-darkCharcoal/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+                        <span class="text-xs text-apricot font-bold">HONG KONG</span>
+                        <h4 class="text-sm font-bold text-white font-serif">잊지못할 홍콩에서의 첫 식사</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+         function filterTravel(category) {
+            const items = document.querySelectorAll('.travel-item');
+            const btns = document.querySelectorAll('.travel-filter-btn');
+            
+            // Highlight active button
+            btns.forEach(btn => {
+                btn.classList.remove('bg-apricot', 'text-white', 'shadow-md');
+                btn.classList.add('bg-white', 'text-slate-blue', 'border-slate-blue/5');
+            });
+            event.target.classList.remove('bg-white', 'text-slate-blue', 'border-slate-blue/5');
+            event.target.classList.add('bg-apricot', 'text-white', 'shadow-md');
+
+            // Show/Hide items with smooth fade transitions
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = "block";
+                    setTimeout(() => {
+                        item.style.opacity = "1";
+                        item.style.transform = "scale(1)";
+                    }, 50);
+                } else {
+                    item.style.opacity = "0";
+                    item.style.transform = "scale(0.95)";
+                    setTimeout(() => {
+                        item.style.display = "none";
+                    }, 300);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
