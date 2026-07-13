@@ -18,58 +18,71 @@
 </head>
 <body class="bg-cozysand text-slate-800 pt-24">
 
-    <!-- 네비게이션 바 -->
-    <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
-        <div class="max-w-6xl mx-auto flex justify-between items-center">
-            <a href="main.html" class="font-serif text-lg font-bold text-slate-800"># Archive_Between</a>
-            <div class="hidden md:flex space-x-8 text-sm font-medium">
-                <a href="main.html" class="text-slate-800/80">Intro</a>
-                <a href="hideout.html" class="text-slate-800/80">방구석 아지트</a>
-                <a href="world.html" class="text-slate-800/80">넓은 세상</a>
-                <a href="chef.html" class="text-apricot font-bold">그 사이 (셰프)</a>
-                <a href="talk.html" class="text-slate-800/80">티키타카 톡</a>
-            </div>
-            <div><a href="talk.html" class="bg-slate-blue text-white px-4 py-2 rounded-full text-xs">말 걸기</a></div>
-        </div>
-    </nav>
-
     <!-- 요리 리스트 섹션 -->
     <section class="py-16 px-6 max-w-4xl mx-auto">
-        <div class="text-center mb-12">
+        <div class="text-center mb-16">
             <span class="text-xs font-semibold text-apricot tracking-widest block mb-2">[현실 셰프]</span>
-            <h2 class="text-3xl font-black text-slate-blue font-serif mb-4">시그니처 플레이트 비법</h2>
+            <h2 class="text-3xl sm:text-4xl font-black text-slate-blue font-serif mb-4">그 사이, 미식 크리에이티브</h2>
+            <p class="text-sm text-slate-800/60 max-w-md mx-auto leading-relaxed">
+                방구석 아지트에서 탄생한 시그니처 플레이트 레이아웃입니다.
+            </p>
         </div>
 
-        <div class="space-y-4">
-            <!-- 요리 1 -->
-            <div onclick="toggleRecipe('recipe-1')" class="cursor-pointer border border-slate-blue/10 bg-white p-5 rounded-2xl">
-                <div class="flex justify-between items-center">
-                    <h4 class="font-bold text-slate-blue">🥓 바삭한 삼겹 치차론 (Chicharrón)</h4>
-                    <span class="text-xs text-apricot font-bold">비법 열기 &darr;</span>
-                </div>
-                <div id="recipe-1" class="hidden mt-3 pt-3 border-t text-xs text-slate-600 leading-relaxed">
-                    삼겹살의 수분을 완전히 빼내고, 고온에서 튀기듯 조리하여 극한의 겉바속촉 질감을 완성합니다.
+        <!-- 3열 그리드로 변경하여 더욱 조화롭게 배치 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            
+            <!-- 요리 1: 통삼겹 구이 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_1.jpg" alt="통삼겹 오븐 구이" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">🥓 크리스피 통삼겹 구이</h4>
                 </div>
             </div>
 
-            <!-- 요리 2 -->
-            <div onclick="toggleRecipe('recipe-2')" class="cursor-pointer border border-slate-blue/10 bg-white p-5 rounded-2xl">
-                <div class="flex justify-between items-center">
-                    <h4 class="font-bold text-slate-blue">🥑 프레시 라임 과카몰리 (Guacamole)</h4>
-                    <span class="text-xs text-apricot font-bold">비법 열기 &darr;</span>
-                </div>
-                <div id="recipe-2" class="hidden mt-3 pt-3 border-t text-xs text-slate-600 leading-relaxed">
-                    잘 익은 아보카도에 생고수와 신선한 생라임즙을 듬뿍 짜넣어 무거운 지방 맛을 완벽하게 잡아냅니다.
+            <!-- 요리 2: 갈비살 구이 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_2.jpg" alt="마늘 갈비살 구이" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">🧄 프레시 마늘 갈비살 구이</h4>
                 </div>
             </div>
+
+            <!-- 요리 3: 김치찌개 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_3.jpg" alt="통삼겹 묵은지 김치찌개" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">🥘 통삼겹 묵은지 김치찌개</h4>
+                </div>
+            </div>
+
+            <!-- 요리 4: 연회 수육 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_4.jpg" alt="단체 연회 수육" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">🍱 동아리 수육 파티</h4>
+                </div>
+            </div>
+
+            <!-- 요리 5: 대형 솥 요리 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_5.jpg" alt="대형 솥 요리" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">👨‍🍳 셰프 특제 솥 요리</h4>
+                </div>
+            </div>
+
+            <!-- 요리 6: 홈파티 디너 -->
+            <div class="border border-slate-blue/10 bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <img src="../images/chef_6.jpg" alt="완벽한 홈파티 디너" class="w-full h-48 object-cover">
+                <div class="p-4 text-center">
+                    <h4 class="font-bold text-slate-blue text-sm">🍷 아지트 홈파티 디너</h4>
+                </div>
+            </div>
+
         </div>
     </section>
 
-    <script>
-        function toggleRecipe(id) {
-            const el = document.getElementById(id);
-            el.classList.toggle('hidden');
-        }
-    </script>
+    <script src="../js/navbar.js"></script>
+
 </body>
 </html>

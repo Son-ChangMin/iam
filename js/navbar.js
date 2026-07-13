@@ -7,7 +7,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const toRoot = isInsidePages ? "../" : "./";
     const toPages = isInsidePages ? "./" : "pages/";
 
-    // 3. 네비게이션 바 HTML 구조 정의 (절대 경로 '/' 제거하고 동적 변수 적용)
+    // ==========================================
+    // [모듈 1] 네비게이션 바 HTML 생성 및 삽입
+    // ==========================================
     const navbarHTML = `
     <nav class="fixed top-0 left-0 w-full z-50 bg-[#F5F2EB]/80 backdrop-blur-md border-b border-slate-blue/10 px-6 py-4">
         <div class="max-w-6xl mx-auto flex justify-between items-center">
@@ -29,15 +31,35 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     </nav>
     `;
-
-    // 4. body 태그 가장 상단에 네비게이션 바 삽입
     document.body.insertAdjacentHTML("afterbegin", navbarHTML);
 
-    // 5. 현재 활성화된 페이지 메뉴 하이라이트 활성화
+    // 네비게이션 바 메뉴 하이라이트 활성화
     const navLinks = document.querySelectorAll(".nav-item");
     navLinks.forEach(link => {
         if (link.getAttribute("data-page") === currentPage) {
             link.className = "nav-item text-apricot font-bold transition-colors";
         }
     });
+
+    // ==========================================
+    // [모듈 2] 푸터(Footer) HTML 생성 및 삽입
+    // ==========================================
+    const footerHTML = `
+    <footer class="bg-darkCharcoal text-[#EAE6DB] py-16 px-6 mt-12">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="text-center md:text-left">
+                <span class="font-serif text-xl font-bold text-apricot"># Archive_Between</span>
+                <p class="text-xs text-[#EAE6DB]/60 mt-2 max-w-sm">방구석 아지트와 넓은 세상, 그 사이의 온전한 기록입니다.</p>
+            </div>
+            <div class="flex space-x-6 text-sm text-[#EAE6DB]/80">
+                <a href="${toRoot}main.html" class="hover:text-apricot transition-colors">Intro</a>
+                <a href="${toPages}hideout.html" class="hover:text-apricot transition-colors">방구석 아지트</a>
+                <a href="${toPages}world.html" class="hover:text-apricot transition-colors">넓은 세상</a>
+                <a href="${toPages}chef.html" class="hover:text-apricot transition-colors">그 사이</a>
+            </div>
+        </div>
+    </footer>
+    `;
+    // body 태그의 가장 마지막(닫히기 직전)에 푸터 삽입
+    document.body.insertAdjacentHTML("beforeend", footerHTML);
 });
